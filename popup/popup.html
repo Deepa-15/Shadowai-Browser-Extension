@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shadow AI Forensics — Browser DLP</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="title">
+      <h1>Shadow AI Forensics</h1>
+      <span class="tag">Browser DLP · P8</span>
+    </div>
+    <div id="summary" class="summary"></div>
+  </header>
+
+  <div class="toolbar">
+    <button id="refresh">Refresh</button>
+    <button id="exportJson">Export JSON</button>
+    <button id="exportCsv">Export CSV</button>
+    <button id="settingsBtn">Settings</button>
+    <button id="clear" class="danger">Clear</button>
+  </div>
+
+  <section id="settings" class="settings" hidden>
+    <label class="row">
+      <input type="checkbox" id="forwarding" />
+      Forward events to local collector
+    </label>
+    <label class="row">
+      Collector URL
+      <input type="text" id="collectorUrl" placeholder="http://127.0.0.1:8787/api/browser-events" />
+    </label>
+    <label class="row">
+      Office hours
+      <input type="number" id="officeStart" min="0" max="23" /> to
+      <input type="number" id="officeEnd" min="0" max="23" />
+    </label>
+    <div id="forwardStatus" class="fwd-status"></div>
+    <button id="saveSettings">Save settings</button>
+  </section>
+
+  <div class="table-wrap">
+    <table id="events">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Platform</th>
+          <th>Policy</th>
+          <th>Category</th>
+          <th>Secrets</th>
+          <th>Len</th>
+          <th>Risk</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="empty" class="empty">No events captured yet. Open an AI site and submit a prompt.</div>
+  </div>
+
+  <footer>
+    Raw prompts &amp; secrets are never stored — only hashes, lengths, categories &amp; risk.
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

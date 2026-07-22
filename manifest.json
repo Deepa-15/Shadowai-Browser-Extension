@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Shadow AI Forensics — Browser DLP",
+  "version": "1.0.0",
+  "description": "Phase 1 §2.3 browser sensor: detects generative-AI usage and classifies prompts locally (before TLS) into privacy-preserving forensic records. ISFCR Lab, PES University — Project P8.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "Shadow AI Forensics — Browser DLP",
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://chatgpt.com/*",
+        "*://chat.openai.com/*",
+        "*://claude.ai/*",
+        "*://gemini.google.com/*",
+        "*://*.perplexity.ai/*",
+        "*://copilot.microsoft.com/*",
+        "*://chat.deepseek.com/*"
+      ],
+      "js": ["src/platforms.js", "src/dlp.js", "src/content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
